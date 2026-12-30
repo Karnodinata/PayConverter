@@ -1,0 +1,209 @@
+/* Variabel Warna, Tipografi Press Start 2P, dan Struktur Utama Hand-Drawn Brutalism */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("./fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --cream: #F4EFE1;
+  --cream-dot: #D5CEBC;
+  --white: #FFFFFF;
+  --orange: #FF5C1A;
+  --orange-light: #FF7840;
+  --grey-soft: #E5E1D8;
+  --grey-mid: #8B867C;
+  --grey-dark: #524E48;
+  --ink: #181715;
+  --pixel-font: "Press Start 2P", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--cream);
+  background-image: radial-gradient(var(--cream-dot) 1.35px, transparent 1.35px);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: var(--pixel-font);
+  font-size: 10px;
+  line-height: 1.65;
+  overflow: hidden;
+  user-select: none;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 16px;
+}
+
+.surface-white {
+  background-color: var(--white);
+}
+
+/* Bingkai Hand-Drawn Brutalism dengan lengkungan spidol asimetris */
+.sketch-box {
+  border: 3px solid var(--ink);
+  border-radius: 240px 12px 220px 14px / 12px 225px 14px 235px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.sketch-box-alt {
+  border: 3px solid var(--ink);
+  border-radius: 14px 235px 12px 225px / 225px 14px 235px 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.ink-svg {
+  filter: url(#handdrawn-stroke);
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 15px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+.accent-text {
+  color: var(--orange);
+}
+
+.brand-sub {
+  font-size: 7.5px;
+  color: var(--grey-dark);
+  margin-top: 4px;
+}
+
+.badge-offline {
+  background-color: var(--grey-soft);
+  border: 2.5px solid var(--ink);
+  border-radius: 120px 8px 110px 8px / 8px 115px 8px 120px;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 6px 10px;
+  font-size: 8px;
+  color: var(--ink);
+}
+
+/* Bar Mode */
+.mode-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.mode-btn {
+  font-family: var(--pixel-font);
+  font-size: 8.5px;
+  padding: 10px 6px;
+  background-color: var(--grey-soft);
+  color: var(--grey-dark);
+  border: 3px solid var(--ink);
+  border-radius: 180px 10px 160px 10px / 10px 170px 10px 180px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease;
+}
+
+.mode-btn:hover {
+  background-color: var(--white);
+  color: var(--ink);
+}
+
+.mode-btn.active {
+  background-color: var(--orange);
+  color: var(--white);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Dropzone & Area Kerja */
+.workspace-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  transition: background-color 0.12s ease;
+}
+
+.workspace-card.drag-active {
+  background-color: #FFF4EC;
+  outline: 3px dashed var(--orange);
+  outline-offset: -10px;
+}
+
+.empty-view {
+  flex: 1;
+  border: 2.5px dashed var(--grey-mid);
+  border-radius: 18px 200px 16px 190px / 190px 16px 200px 18px;
+  background-color: #FAF7F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.hero-sketch {
+  width: 78px;
+  height: 66px;
+}
+
+.drop-title {
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.drop-subtitle {
+  font-size: 8px;
+  color: var(--grey-dark);
+  max-width: 620px;
+  line-height: 1.8;
+}
